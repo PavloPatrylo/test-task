@@ -74,7 +74,6 @@ class PasswordResetRequestView(APIView):
 
         request_password_reset(email)
         
-        # Завжди повертаємо 200 OK з міркувань безпеки
         return Response(
             {"message": "Якщо такий email зареєстровано, інструкції відправлено на пошту"}, 
             status=status.HTTP_200_OK

@@ -23,7 +23,6 @@ def get_locations_export_file(export_format: str) -> tuple[str, str, str]:
     Повертає кортеж: (вміст_файлу, content_type, filename)
     """
     # 1. Витягуємо дані з БД через values(), що повертає список словників, 
-    # який Pandas DataFrame приймає миттєво без зайвих ітерацій.
     queryset = Location.objects.values('id', 'name', 'description', 'category', 'rating', 'created_at')
     df = pd.DataFrame(list(queryset))
     
@@ -40,7 +39,7 @@ def get_locations_export_file(export_format: str) -> tuple[str, str, str]:
         filename = f"locations_{timestamp}.json"
         return json_data, 'application/json', filename
         
-    # За замовчуванням генеруємо CSV за допомогою StringIO (запис у пам'ять без створення файлів на диску)
+    # За замовчуванням генеруємо CSV за допомогою StringIO 
     csv_buffer = io.StringIO()
     df.to_csv(csv_buffer, index=False, encoding='utf-8')
     filename = f"locations_{timestamp}.csv"

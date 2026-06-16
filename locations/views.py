@@ -66,10 +66,8 @@ class LocationExportView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
             
-        # Викликаємо сервіс бізнес-логіки
         file_data, content_type, filename = get_locations_export_file(export_format)
         
-        # Формуємо класичну HTTP-відповідь для завантаження файлів
         response = HttpResponse(file_data, content_type=content_type)
         response['Content-Disposition'] = f'attachment; filename="{filename}"'
         

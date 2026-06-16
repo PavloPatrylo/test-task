@@ -5,9 +5,9 @@ services:
     environment:
       POSTGRES_DB: location_db
       POSTGRES_USER: pguser
-      POSTGRES_PASSWORD: pgpassword
+      POSTGRES_PASSWORD: ${DB_PASSWORD}      
     ports:
-    - "5433:5432" # <-- Змінили зовнішній порт на 5433
+    - "5433:5432" 
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

@@ -42,6 +42,7 @@ class ReviewVote(models.Model):
     is_like = models.BooleanField(default=True)
 
     class Meta:
+        # один користувач може проголосувати за один відгук лише один раз
         unique_together = ('user', 'review')
 
     def __str__(self):
@@ -62,7 +63,7 @@ class Subscription(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        # Захист на рівні БД: один користувач може підписатися на конкретну локацію лише один раз
+        # один користувач може підписатися на конкретну локацію лише один раз (many to many)
         unique_together = ('user', 'location')
         verbose_name = "Підписка"
         verbose_name_plural = "Підписки"

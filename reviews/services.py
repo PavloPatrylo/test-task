@@ -24,8 +24,7 @@ def add_review(user: User, location_id: int, text: str, score: int) -> Review:
     location.save()
     cache.clear()
     
-    # ВИКЛИК CELERY ТАСКИ:
-    # Метод .delay() відправляє задачу в чергу Redis і миттєво відпускає HTTP-запит
+    # Метод .delay() відправляє задачу в чергу Redis
     send_new_review_notification.delay(location.id, text)
     
     return review

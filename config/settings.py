@@ -47,7 +47,7 @@ INSTALLED_APPS = [
     'django_filters',
     'drf_spectacular', 
     
-    # Твої локальні додатки (Local apps)
+    # локальні додатки (Local apps)
     'users.apps.UsersConfig',
     'locations.apps.LocationsConfig',
     'reviews.apps.ReviewsConfig',
@@ -172,7 +172,6 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     
-    # --- ДОДАЙ ЦЕЙ БЛОК ---
     'SWAGGER_UI_SETTINGS': {
         # Цей скрипт змушує Swagger автоматично шукати csrftoken у твоїх cookies 
         # і додавати його в HTTP-заголовок 'X-CSRFToken' перед кожним запитом.

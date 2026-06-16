@@ -6,7 +6,6 @@ from django.conf import settings
 from .models import User
 
 def create_user(username: str, email: str, password: str) -> User:
-    # Твоя існуюча функція створення юзера
     user = User.objects.create_user(
         username=username,
         email=email,
@@ -20,17 +19,13 @@ def request_password_reset(email: str) -> None:
     """
     user = User.objects.filter(email=email).first()
     if not user:
-        # Ми свідомо нічого не робимо, якщо email не знайдено.
-        # Це захист від перебору адрес (щоб зловмисники не дізналися, чи є такий email у базі)
         return
 
-    # Кодуємо ID користувача у base64 для безпечної передачі через URL
     uid = urlsafe_base64_encode(force_bytes(user.pk))
     # Генеруємо унікальний токен, який "згорить" після зміни пароля
     token = default_token_generator.make_token(user)
 
-    # У реальному житті тут буде посилання на сторінку фронтенду (React/Vue)
-    # Зараз ми просто формуємо посилання на наш майбутній ендпоінт
+    #  посилання на наш майбутній ендпоінт
     reset_url = f"http://127.0.0.1:8000/api/auth/password-reset-confirm/{uid}/{token}/"
 
     send_mail(

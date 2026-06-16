@@ -12,7 +12,6 @@ def send_new_review_notification(location_id: int, review_text: str):
     location = Location.objects.get(id=location_id)
     
     # 2. Шукаємо всіх користувачів, які підписані на неї
-    # select_related оптимізує SQL-запит, підтягуючи дані користувачів одразу
     subscriptions = Subscription.objects.filter(location=location).select_related('user')
     
     # 3. Формуємо список email-адрес
